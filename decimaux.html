@@ -233,7 +233,7 @@ body::before {
 <div id="home-screen" class="screen active">
   <div class="home-header">
     <h1>🔢 CalcQuiz</h1>
-    <p class="sub">Nombres décimaux · Secondaire 1 · Québec</p>
+    <p class="sub">Nombres décimaux · Secondaire 2 · Québec</p>
     <div class="week-badge" id="week-badge"></div>
   </div>
   <div class="topics-grid" id="topics-grid"></div>
@@ -413,7 +413,7 @@ const TOPICS = [
       { q:'Arrondi à l\'unité : 7,499 → ?',              o:['7','8','7,5','7,499'],        a:'7',  e:'Le dixième est 4 < 5 → on arrondit en dessous → 7.' },
       { q:'Quel est le plus grand : 2,09 ; 2,9 ; 2,099?',o:['2,09','2,9','2,099','Ils sont égaux'],a:'2,9',e:'2,9 = 2,900 > 2,099 > 2,090. Les dixièmes : 9 > 0.' },
       { q:'Le chiffre des dixièmes dans 45,836 est…',    o:['4','8','3','6'],              a:'8',  e:'45,836 : 4 est aux dizaines, 5 aux unités, 8 aux dixièmes, 3 aux centièmes, 6 aux millièmes.' },
-      { q:'Vrai ou faux : 0,1 + 0,2 = 0,3 (exactement)', o:['Vrai','Faux'],              a:'Faux',e:'En mathématiques et en informatique, 0,1 + 0,2 donne une très légère erreur (≈ 0,300…04) due à la représentation binaire. En Sec 1, on considère 0,3 comme approximatif.' },
+      { q:'Vrai ou faux : 0,1 + 0,2 = 0,3 (exactement)', o:['Vrai','Faux'],              a:'Faux',e:'En secondaire 2, les opérations décimales sont arrondies avec précision; en représentation informatique, 0,1 + 0,2 peut donner une légère erreur binaire.' },
       { q:'Le chiffre des centièmes dans 7,843 est…',    o:['7','8','4','3'],              a:'4',  e:'7,843 : 8 aux dixièmes, 4 aux centièmes, 3 aux millièmes.' },
       { q:'Arrondi au dixième : 0,952 → ?',              o:['0,9','1,0','0,95','0,90'],    a:'1,0',e:'Le centième est 5 ≥ 5 → le dixième passe de 9 à 10 → retenue → 1,0.' },
       { q:'Classe du plus petit au plus grand : 1,5 ; 1,15 ; 1,05 ; 1,50', o:['1,05 < 1,15 < 1,5 = 1,50','1,15 < 1,05 < 1,5 < 1,50','1,05 < 1,5 < 1,15 < 1,50','1,05 < 1,15 < 1,50 < 1,5'], a:'1,05 < 1,15 < 1,5 = 1,50', e:'1,5 = 1,50 (égaux). Ordre : 1,05 < 1,15 < 1,50.' }

@@ -1,5 +1,5 @@
-// Quiz Family — Service Worker v3
-const CACHE_NAME = 'quiz-family-v3';
+// Quiz Family — Service Worker v4
+const CACHE_NAME = 'quiz-family-v4';
 
 const ASSETS = [
   './',
@@ -37,35 +37,22 @@ self.addEventListener('activate', event => {
   );
 });
 
-// ── Fetch: Cache First strategy ───────────────────────────────
+// ── Fetch: Network First strategy ────────────────────────────
 self.addEventListener('fetch', event => {
-  // Only handle same-origin requests
   if (!event.request.url.startsWith(self.location.origin) &&
-      !event.request.url.startsWith('file://')) {
-    return;
-  }
+      !event.request.url.startsWith('file://')) return;
 
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      // Not in cache → fetch from network and cache it
-      return fetch(event.request)
-        .then(response => {
-          // Only cache valid responses
-          if (!response || response.status !== 200 || response.type === 'opaque') {
-            return response;
-          }
+    fetch(event.request)
+      .then(response => {
+        if (response && response.status === 200 && response.type !== 'opaque') {
           const clone = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => {
-          // Offline fallback: return index if navigating
-          if (event.request.mode === 'navigate') {
-            return caches.match('./accueil.html');
-          }
-        });
-    })
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then(cached =>
+        cached || (event.request.mode === 'navigate' ? caches.match('./accueil.html') : undefined)
+      ))
   );
 });

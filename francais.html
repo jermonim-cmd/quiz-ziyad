@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français — Secondaire 2 · Ziyad</title>
+<style>
+:root{--bg:#0d0d1f;--card:#161630;--text:#e2e8f0;--muted:#8892a4;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}main{max-width:760px;margin:auto;padding:40px 20px}.back{color:#c4b5fd;text-decoration:none}.top{text-align:center;margin:28px 0}.top h1{font-size:2.2rem}.card{background:var(--card);border-radius:18px;padding:24px}.question{font-size:1.2rem;margin-bottom:20px}.options{display:grid;gap:10px}.options button{border:1px solid #3a3a60;background:#20203a;color:white;padding:13px;border-radius:10px;text-align:left;font-size:1rem;cursor:pointer}.options button.correct{background:#065f46}.options button.wrong{background:#7f1d1d}.feedback{margin-top:16px;line-height:1.5}.next{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#7c3aed;color:white;font-weight:bold;cursor:pointer}.meta{color:var(--muted);text-align:center;margin-bottom:16px}
+</style>
+</head>
+<body><main>
+<a class="back" href="accueil.html">← Retour à l’accueil</a>
+<div class="top"><h1>📖 Français — Secondaire 2</h1><p>Grammaire, conjugaison et vocabulaire</p></div>
+<div class="meta" id="meta"></div>
+<div class="card"><div class="question" id="question"></div><div class="options" id="options"></div><div class="feedback" id="feedback"></div><button class="next" id="next" hidden>Question suivante</button></div>
+</main>
+<script>
+const questions=[
+{q:'Dans « Les élèves lisent un roman », quel est le groupe sujet?',o:['Les élèves','lisent','un roman','élèves lisent'],a:'Les élèves',e:'« Les élèves » est le groupe qui accomplit l’action de lire.'},
+{q:'Quel verbe est conjugué au passé composé?',o:['Nous parlons','Nous avons parlé','Nous parlerons','Nous parlions'],a:'Nous avons parlé',e:'Le passé composé utilise l’auxiliaire avoir ou être et un participe passé.'},
+{q:'Accorde correctement : « Les fleurs sont ___ ».',o:['beau','belles','belle','beaux'],a:'belles',e:'« Fleurs » est féminin pluriel : belles.'},
+{q:'Quelle phrase contient un complément direct du verbe?',o:['Elle marche vite','Elle admire le paysage','Elle parle à son frère','Elle dort paisiblement'],a:'Elle admire le paysage',e:'« Le paysage » complète directement le verbe admire.'},
+{q:'Quel mot est un adverbe?',o:['rapidement','rapidité','rapide','rapidementement'],a:'rapidement',e:'Rapidement précise comment se déroule l’action.'},
+{q:'Quel est le participe passé du verbe prendre?',o:['prend','pris','prendu','prenant'],a:'pris',e:'Le participe passé de prendre est « pris ».'},
+{q:'Quel est le synonyme de « courageux »?',o:['hardi','timide','faible','lassé'],a:'hardi',e:'Hardi veut dire courageux.'},
+{q:'Quelle phrase est interrogative?',o:['Ferme la porte','Quel beau jardin!','Quand arrive-t-elle?','Elle arrive tard'],a:'Quand arrive-t-elle?',e:'Elle pose une question avec l’inversion du sujet.'},
+{q:'Dans « Elle est fatiguée », fatiguée est…',o:['un nom','un adjectif','une préposition','un adverbe'],a:'un adjectif',e:'Fatiguée décrit l’état du sujet elle.'},
+{q:'Quel est l’antonyme de « monter »?',o:['descendre','gravir','élever','haussé'],a:'descendre',e:'Descendre est le contraire de monter.'},
+{q:'Quelle est la bonne écriture?',o:['Ces arbres','Ses arbre','Ces arbre','Ses arbres'],a:'Ces arbres',e:'« Ces » accompagne un nom pluriel.'},
+{q:'Quel temps exprime une habitude passée?',o:['Futur simple','Imparfait','Impératif','Conditionnel présent'],a:'Imparfait',e:'L’imparfait sert notamment à décrire une habitude ou une situation passée.'}
+];
+let index=0,score=0,answered=false;
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5)}
+function show(){answered=false;const q=questions[index];document.getElementById('meta').textContent=`Question ${index+1} sur ${questions.length} · Score : ${score}`;document.getElementById('question').textContent=q.q;const options=document.getElementById('options');options.innerHTML='';document.getElementById('feedback').textContent='';document.getElementById('next').hidden=true;shuffle(q.o).forEach(option=>{const b=document.createElement('button');b.textContent=option;b.onclick=()=>answer(b,option,q);options.appendChild(b)})}
+function answer(button,option,q){if(answered)return;answered=true;const ok=option===q.a;if(ok)score++;[...document.querySelectorAll('.options button')].forEach(b=>{if(b.textContent===q.a)b.classList.add('correct');else if(b===button)b.classList.add('wrong');b.disabled=true});document.getElementById('feedback').textContent=(ok?'✅ Bonne réponse! ':'❌ Réponse juste : '+q.a+'. ') + q.e;document.getElementById('next').hidden=false;document.getElementById('next').textContent=index===questions.length-1?'Voir le résultat':'Question suivante'}
+document.getElementById('next').onclick=()=>{if(index===questions.length-1){document.querySelector('.card').innerHTML=`<h2>Résultat : ${score}/${questions.length}</h2><button class="next" onclick="location.reload()">Recommencer</button>`}else{index++;show()}};show();
+</script>
+</body></html>
