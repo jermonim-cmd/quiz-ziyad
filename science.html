@@ -219,83 +219,24 @@ body::before {
 </style>
 </head>
 <body>
-
-<!-- TOP NAV -->
-<nav class="top-nav">
-  <a href="accueil.html"  class="nav-tab home">🏠 Accueil</a>
-  <a href="index.html"    class="nav-tab geo">📐 Géométrie</a>
-  <a href="decimaux.html" class="nav-tab dec">🔢 Décimaux</a>
-  <span                   class="nav-tab sci">🔬 Sciences</span>
-</nav>
-
-<!-- HOME -->
+<nav class="top-nav"><a href="accueil.html" class="back-btn">← Accueil</a><span class="nav-tab sci">🔬 Sciences · Secondaire 2</span></nav>
 <div id="home-screen" class="screen active">
-  <div class="home-header">
-    <h1>🔬 SciQuiz</h1>
-    <p class="sub">Sciences et technologie · Secondaire 2 · Québec</p>
-    <div class="week-badge" id="week-badge"></div>
-  </div>
+  <div class="home-header"><h1>🔬 SciQuiz</h1><p class="sub">Sciences et technologie · Secondaire 2 · Québec</p><div class="week-badge" id="week-badge"></div></div>
   <div class="topics-grid" id="topics-grid"></div>
 </div>
-
-<!-- QUIZ -->
 <div id="quiz-screen" class="screen">
-  <div style="display:flex;gap:10px;margin-bottom:18px">
-    <button class="back-btn" style="margin-bottom:0" onclick="goHome()">← Sujets</button>
-    <a href="accueil.html" class="back-btn" style="text-decoration:none;margin-bottom:0">🏠 Accueil</a>
-  </div>
+  <button class="back-btn" onclick="goHome()">← Accueil</button>
   <div class="quiz-title" id="quiz-title"></div>
-  <div class="prog-row">
-    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-    <span class="prog-txt" id="prog-txt"></span>
-  </div>
+  <div class="prog-row"><div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div><span class="prog-txt" id="prog-txt"></span></div>
   <div id="q-container"></div>
 </div>
-
-<!-- RESULTS -->
 <div id="results-screen" class="screen">
-  <div class="res-top">
-    <div class="score-wrap">
-      <svg class="score-svg" width="150" height="150" viewBox="0 0 150 150">
-        <circle class="score-bg" cx="75" cy="75" r="60"/>
-        <circle class="score-arc" id="score-arc" cx="75" cy="75" r="60"
-          stroke="#059669" stroke-dasharray="377" stroke-dashoffset="377"/>
-      </svg>
-      <div class="score-inner">
-        <div class="score-num" id="score-num">0</div>
-        <div class="score-den">sur 10</div>
-      </div>
-    </div>
-    <div class="res-msg" id="res-msg"></div>
-    <div class="res-sub" id="res-sub"></div>
-  </div>
+  <div class="res-top"><div class="score-wrap"><svg class="score-svg" width="150" height="150"><circle class="score-bg" cx="75" cy="75" r="60"/><circle class="score-arc" id="score-arc" cx="75" cy="75" r="60"/></svg><div class="score-inner"><div class="score-num" id="score-num">0</div><div class="score-den">sur 10</div></div></div><div class="res-msg" id="res-msg"></div><div class="res-sub" id="res-sub"></div></div>
   <div class="review-list" id="review-list"></div>
-  <div class="res-actions">
-    <button class="act-btn act-primary"   onclick="retryQuiz()">🔄 Recommencer ce quiz</button>
-    <button class="act-btn act-secondary" onclick="goHome()">🏠 Choisir un autre sujet</button>
-  </div>
+  <div class="res-actions"><button class="act-btn act-primary" onclick="retryQuiz()">🔄 Recommencer</button><button class="act-btn act-secondary" onclick="goHome()">🏠 Choisir un autre sujet</button></div>
 </div>
-
 <script>
-// ─── RNG ─────────────────────────────────────────────────────
-function SRNG(seed) {
-  let s = seed >>> 0;
-  this.next = () => { s = Math.imul(1664525, s) + 1013904223 >>> 0; return s / 0x100000000; };
-  this.int  = n => Math.floor(this.next() * n);
-  this.shuffle = a => {
-    const r = [...a];
-    for (let i = r.length - 1; i > 0; i--) { const j = this.int(i+1); [r[i],r[j]]=[r[j],r[i]]; }
-    return r;
-  };
-  this.pick = (a, n) => this.shuffle(a).slice(0, n);
-}
-function weekLabel() {
-  const d = new Date(), jan = new Date(d.getFullYear(), 0, 1);
-  return `Semaine ${Math.floor((d - jan) / 86400000 / 7) + 1} · ${d.getFullYear()}`;
-}
-
-// ─── BANQUE DE QUESTIONS ──────────────────────────────────────
-const TOPICS = [
+const LEGACY_SCIENCE_TOPICS = [
   {
     id:'sec2_matiere',name:'Matière et changements',icon:'🧪',color:'#7c3aed',
     desc:'Particules, propriétés, transformations physiques et chimiques',
@@ -374,6 +315,89 @@ const TOPICS = [
       {q:'La reproduction sexuée favorise…',o:['La variation génétique','L’identité totale','L’absence de mutation','La disparition des gènes'],a:'La variation génétique',e:'Le mélange du matériel génétique augmente la diversité.'},
       {q:'Les chromosomes sont constitués principalement…',o:['D’ADN et de protéines','De lipides seulement','De glucose','D’eau seulement'],a:'D’ADN et de protéines',e:'L’ADN est organisé avec des protéines dans les chromosomes.'},
       {q:'Un caractère héréditaire peut être influencé par…',o:['La génétique seulement','La génétique et l’environnement','L’environnement seulement','Ni l’un ni l’autre'],a:'La génétique et l’environnement',e:'Les caractères résultent souvent d’une interaction entre les gènes et les conditions environnementales.'}
+    ]
+  }
+];
+
+const TOPICS = [
+  {
+    id:'sec2_solutions', name:'Solutions, concentration et pH', icon:'🧪', color:'#0891b2',
+    desc:'Soluté, solvant, concentration, solubilité et acidité',
+    qs:[
+      {q:'Dans une solution, le soluté est…',o:['La substance dissoute','Le liquide en plus grande quantité','Toujours solide','Toujours l’eau'],a:'La substance dissoute',e:'Le soluté est la substance dissoute dans le solvant.'},
+      {q:'Dans une solution aqueuse, le solvant est…',o:['L’eau','Le soluté','Toujours un gaz','Toujours un solide'],a:'L’eau',e:'Une solution aqueuse contient de l’eau comme solvant.'},
+      {q:'La concentration d’une solution exprime…',o:['La quantité de soluté par quantité de solution','Seulement le volume','Seulement la température','La couleur uniquement'],a:'La quantité de soluté par quantité de solution',e:'La concentration peut être exprimée en g/L, pourcentage ou ppm.'},
+      {q:'Une solution de 10 g/L contient…',o:['10 g de soluté par litre','10 L par gramme','10 molécules','10 % de solvant'],a:'10 g de soluté par litre',e:'Une concentration de 10 g/L signifie 10 grammes de soluté dans chaque litre.'},
+      {q:'Pour augmenter la concentration sans ajouter de soluté, on peut…',o:['Évaporer une partie du solvant','Ajouter du solvant','Ajouter de l’eau','Refroidir seulement'],a:'Évaporer une partie du solvant',e:'La quantité de soluté reste la même mais le volume diminue.'},
+      {q:'La solubilité est…',o:['La quantité maximale de soluté pouvant se dissoudre','La masse totale du solvant','La vitesse d’une réaction','Le pH'],a:'La quantité maximale de soluté pouvant se dissoudre',e:'Elle dépend notamment de la température.'},
+      {q:'En général, la solubilité des solides dans l’eau augmente avec…',o:['La température','La pression seulement','La lumière','Le noir'],a:'La température',e:'Pour beaucoup de solides, une hausse de température augmente la solubilité.'},
+      {q:'Une solution acide a un pH…',o:['Inférieur à 7','Égal à 14','Supérieur à 7','Toujours égal à 7'],a:'Inférieur à 7',e:'À 25 °C, une solution acide possède un pH inférieur à 7.'},
+      {q:'Une solution neutre possède un pH proche de…',o:['0','7','14','1'],a:'7',e:'L’eau pure est neutre et possède un pH proche de 7.'},
+      {q:'Une solution basique a un pH…',o:['Inférieur à 7','Supérieur à 7','Toujours égal à 7','Toujours négatif'],a:'Supérieur à 7',e:'À 25 °C, une solution basique possède un pH supérieur à 7.'}
+    ]
+  },
+  {
+    id:'sec2_matiere', name:'Changements physiques et chimiques', icon:'⚗️', color:'#7c3aed',
+    desc:'Transformation, conservation de la masse et signes chimiques',
+    qs:[
+      {q:'Faire fondre de la glace est un changement…',o:['Physique','Chimique','Nucléaire','Impossible'],a:'Physique',e:'L’eau passe de solide à liquide sans changer sa nature chimique.'},
+      {q:'Quel phénomène indique généralement une réaction chimique?',o:['Formation d’un gaz','Changement de position','Changement de contenant','Coupure'],a:'Formation d’un gaz',e:'Formation d’un gaz, précipité, changement de couleur ou dégagement d’énergie sont des indices possibles.'},
+      {q:'Un changement de couleur peut indiquer…',o:['Une transformation chimique','Toujours seulement une dilution','Un changement de masse','Une séparation mécanique'],a:'Une transformation chimique',e:'Le changement de couleur est un indice possible d’une réaction chimique.'},
+      {q:'Dans un système fermé, la masse avant et après une réaction…',o:['Reste conservée','Augmente','Diminue obligatoirement','Devient nulle'],a:'Reste conservée',e:'La loi de conservation de la masse s’applique aux réactions chimiques.'},
+      {q:'Une substance pure peut être…',o:['Un élément ou un composé','Toujours un mélange','Toujours une solution','Seulement un solide'],a:'Un élément ou un composé',e:'Une substance pure contient une seule sorte de matière.'},
+      {q:'La combustion du papier produit principalement…',o:['De nouvelles substances','Seulement du papier plus chaud','Un changement d’état sans réaction','Aucune transformation'],a:'De nouvelles substances',e:'La combustion est une réaction chimique entre le papier et l’oxygène.'},
+      {q:'Dissoudre du sel dans l’eau est surtout…',o:['Un changement physique','Une réaction nucléaire','Une combustion','Une décomposition'],a:'Un changement physique',e:'Les ions peuvent être séparés dans la solution, mais aucun nouveau composé n’est formé.'},
+      {q:'La sublimation est un changement…',o:['Physique','Chimique','Radioactif','Biologique'],a:'Physique',e:'La sublimation fait passer une substance directement du solide au gaz.'},
+      {q:'Une propriété caractéristique aide à…',o:['Identifier une substance','Mesurer seulement la masse','Changer la température','Fabriquer une solution'],a:'Identifier une substance',e:'Exemples : densité, point de fusion, solubilité et conductivité.'},
+      {q:'Une filtration sépare surtout…',o:['Un solide d’un liquide','Deux gaz identiques','Deux atomes','Une couleur'],a:'Un solide d’un liquide',e:'La filtration retient les particules solides et laisse passer le liquide.'}
+    ]
+  },
+  {
+    id:'sec2_atomes', name:'Atomes, molécules et tableau périodique', icon:'⚛️', color:'#dc2626',
+    desc:'Éléments, modèles atomiques, liaisons simples et notation',
+    qs:[
+      {q:'Quel symbole représente le carbone?',o:['C','Ca','Co','Cr'],a:'C',e:'Le symbole chimique du carbone est C.'},
+      {q:'Une molécule est…',o:['Un groupe d’atomes liés','Un seul électron','Un noyau isolé','Un mélange'],a:'Un groupe d’atomes liés',e:'Une molécule contient au moins deux atomes reliés entre eux.'},
+      {q:'Le numéro atomique indique…',o:['Le nombre de protons','Le nombre de neutrons','Le nombre de molécules','La masse totale'],a:'Le nombre de protons',e:'Chaque élément possède un nombre caractéristique de protons.'},
+      {q:'Dans un atome neutre, les protons et les électrons sont…',o:['En nombre égal','Tous absents','Toujours en nombre différent','Deux fois plus nombreux'],a:'En nombre égal',e:'Les charges positives et négatives s’équilibrent.'},
+      {q:'Les éléments d’une même colonne du tableau périodique ont souvent…',o:['Des propriétés chimiques semblables','La même masse','Le même numéro atomique','Même nombre de couches'],a:'Des propriétés chimiques semblables',e:'La famille chimique regroupe des éléments aux comportements comparables.'},
+      {q:'Quel modèle représente l’atome avec un noyau central?',o:['Modèle nucléaire de Rutherford','Modèle géocentrique','Modèle ondulatoire solaire','Modèle géologique'],a:'Modèle nucléaire de Rutherford',e:'Rutherford a proposé un noyau concentrant la charge positive.'},
+      {q:'Quelle particule est située dans le noyau?',o:['Le proton','L’électron seul','Le photon','La molécule'],a:'Le proton',e:'Le noyau contient les protons et les neutrons.'},
+      {q:'H₂O représente…',o:['Deux atomes d’hydrogène et un d’oxygène','Deux atomes d’oxygène','Un seul atome','Une solution de fer'],a:'Deux atomes d’hydrogène et un d’oxygène',e:'Le symbole H₂O indique une molécule d’eau.'},
+      {q:'Un ion est…',o:['Un atome ou groupe d’atomes portant une charge','Toujours neutre','Une particule visible','Une molécule sans électron'],a:'Un atome ou groupe d’atomes portant une charge',e:'Un ion peut être positif ou négatif selon les électrons gagnés ou perdus.'},
+      {q:'O²⁻ possède…',o:['Deux électrons en plus que l’atome neutre','Deux protons en moins','Une masse nulle','Deux neutrons en plus'],a:'Deux électrons en plus que l’atome neutre',e:'La charge 2− indique un gain de deux électrons.'}
+    ]
+  },
+  {
+    id:'sec2_electricite', name:'Électricité', icon:'⚡', color:'#d97706',
+    desc:'Circuits, courant, tension, résistance et conductivité',
+    qs:[
+      {q:'Dans un circuit, le courant correspond à…',o:['La circulation des charges électriques','La tension seulement','La résistance seulement','La masse du fil'],a:'La circulation des charges électriques',e:'Le courant est le déplacement ordonné de charges dans un circuit.'},
+      {q:'Quel appareil mesure la tension?',o:['Un voltmètre','Un thermomètre','Un luxmètre','Un dynamomètre'],a:'Un voltmètre',e:'Le voltmètre se branche en dérivation aux bornes du composant.'},
+      {q:'Quelle unité mesure le courant?',o:['Ampère','Volt','Ohm','Watt'],a:'Ampère',e:'L’intensité du courant se mesure en ampères.'},
+      {q:'Quelle unité mesure la tension?',o:['Volt','Ampère','Ohm','Newton'],a:'Volt',e:'La tension électrique se mesure en volts.'},
+      {q:'Dans un circuit série, les éléments sont placés…',o:['Sur une seule boucle','En plusieurs branches','Sans fil','Dans le vide'],a:'Sur une seule boucle',e:'Dans un circuit série, le courant traverse chaque élément successivement.'},
+      {q:'Dans un circuit en parallèle, les composants sont reliés…',o:['Dans des branches séparées','Sur une seule boucle seulement','Sans source','En série obligatoire'],a:'Dans des branches séparées',e:'Les composants en parallèle possèdent les mêmes bornes communes.'},
+      {q:'La loi d’Ohm est…',o:['U = R × I','U = R ÷ I','R = U × I','I = R × U'],a:'U = R × I',e:'La tension U égale la résistance R multipliée par l’intensité I.'},
+      {q:'Si R = 10 Ω et I = 2 A, la tension vaut…',o:['20 V','5 V','12 V','0,2 V'],a:'20 V',e:'U = R × I = 10 × 2 = 20 V.'},
+      {q:'Un court-circuit peut…',o:['Augmenter dangereusement le courant','Éteindre toujours sans danger','Augmenter la résistance','Créer un circuit ouvert'],a:'Augmenter dangereusement le courant',e:'Il contourne la résistance normale et peut provoquer surchauffe.'},
+      {q:'Une bonne conductivité signifie que le matériau…',o:['Laisse passer facilement le courant','Bloque tout courant','Est toujours isolant','Est toujours neutre'],a:'Laisse passer facilement le courant',e:'Métaux et solutions contenant des ions sont souvent conducteurs.'}
+    ]
+  },
+  {
+    id:'sec2_terre_espace', name:'Astronomie, atmosphère et hydrosphère', icon:'🌍', color:'#059669',
+    desc:'Climat, saisons, cycle de l’eau, mouvements terrestres et énergie solaire',
+    qs:[
+      {q:'Les saisons sont principalement causées par…',o:['L’inclinaison de l’axe terrestre','Le changement de distance à la Lune','L’oscillation des continents','La rotation de la galaxie'],a:'L’inclinaison de l’axe terrestre',e:'L’inclinaison et la révolution autour du Soleil modifient les angles de lumière reçus.'},
+      {q:'Une année correspond approximativement à…',o:['Une révolution de la Terre autour du Soleil','Une rotation terrestre','Une révolution lunaire','Un cycle atmosphérique'],a:'Une révolution de la Terre autour du Soleil',e:'La Terre effectue une révolution annuelle.'},
+      {q:'Une journée correspond approximativement à…',o:['Une rotation de la Terre','Une révolution autour du Soleil','Une révolution lunaire','Une saison'],a:'Une rotation de la Terre',e:'La rotation terrestre dure environ 24 heures.'},
+      {q:'Lors de l’évaporation…',o:['L’eau liquide devient vapeur','La vapeur devient liquide','La glace devient solide','L’eau devient du sel'],a:'L’eau liquide devient vapeur',e:'L’évaporation fait passer l’eau de l’état liquide à l’état gazeux.'},
+      {q:'La condensation est le passage de…',o:['Gaz à liquide','Liquide à gaz','Solide à liquide','Gaz à solide'],a:'Gaz à liquide',e:'La vapeur d’eau se condense pour former des gouttelettes.'},
+      {q:'Les marées sont surtout influencées par…',o:['La gravité lunaire','Le vent seulement','Les volcans','Les courants industriels'],a:'La gravité lunaire',e:'La Lune exerce une attraction importante sur les océans.'},
+      {q:'Une éclipse solaire survient lorsque…',o:['La Lune se trouve entre le Soleil et la Terre','La Terre est entre Soleil et Lune','Le Soleil se cache derrière Mars','La Terre quitte son orbite'],a:'La Lune se trouve entre le Soleil et la Terre',e:'La Lune peut projeter son ombre sur une partie de la Terre.'},
+      {q:'Une éclipse lunaire survient lorsque…',o:['La Terre est entre le Soleil et la Lune','La Lune est entre Soleil et Terre','Le Soleil est entre Terre et Lune','Mars masque la Lune'],a:'La Terre est entre le Soleil et la Lune',e:'L’ombre de la Terre peut obscurcir la Lune.'},
+      {q:'Le réchauffement climatique est lié notamment à…',o:['Une augmentation de gaz à effet de serre','Une diminution totale du Soleil','Une disparition de l’eau','Une réduction des saisons'],a:'Une augmentation de gaz à effet de serre',e:'Le CO₂ et d’autres gaz retiennent davantage l’énergie dans l’atmosphère.'},
+      {q:'Le cycle de l’eau comprend surtout…',o:['Évaporation, condensation, précipitations','Photosynthèse, mitose, fusion','Rotation, révolution, érosion','Érosion, abrasion, métal'],a:'Évaporation, condensation, précipitations',e:'Ces étapes déplacent l’eau entre l’hydrosphère, l’atmosphère et la surface terrestre.'}
     ]
   }
 ];
