@@ -858,6 +858,17 @@ function confetti() {
 // ─── Nav ──────────────────────────────────────────────────────
 function goHome() { ST = {screen:'home',topic:null,qs:[],idx:0,answers:[],answered:false}; show('home-screen'); initHome(); }
 
+// ─── Lancement depuis la page d'accueil ──────────────────────
+function openTopicFromHash() {
+  const id = window.location.hash.replace('#', '');
+  if (id && ALL_TOPICS.some(topic => topic.id === id)) {
+    startQuiz(id);
+  }
+}
+
+window.addEventListener('hashchange', openTopicFromHash);
+openTopicFromHash();
+
 // ─── Init ─────────────────────────────────────────────────────
 initHome();
 
