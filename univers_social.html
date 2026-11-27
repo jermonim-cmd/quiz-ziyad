@@ -306,7 +306,7 @@ function weekLabel() {
 }
 
 // ─── Question Bank ────────────────────────────────────────────
-const TOPICS = [
+const LEGACY_SEC1_TOPICS = [
   {
     id: 'introduction', name: 'Introduction', icon: '📖', color: '#06b6d4',
     desc: 'Les bases de l\'univers social et l\'étude des sociétés humaines',
@@ -388,6 +388,89 @@ const TOPICS = [
     ]
   }
 
+];
+
+const TOPICS = [
+  {
+    id:'sec2_territoires',name:'Territoires et sociétés',icon:'🗺️',color:'#0891b2',
+    desc:'Aménagement, ressources, population et diversité des territoires',
+    qs:[
+      {q:'Qu’est-ce qu’un territoire humain?',o:['Une étendue organisée et transformée par une société','Seulement un pays','Une forêt sans population','Une carte'],a:'Une étendue organisée et transformée par une société',e:'Un territoire humain est utilisé, organisé et approprié par une société.'},
+      {q:'Quelle carte représente surtout des données quantitatives?',o:['Carte thématique','Carte de fantaisie','Plan narratif','Croquis sans légende'],a:'Carte thématique',e:'Une carte thématique met en évidence un phénomène précis, comme la population ou les précipitations.'},
+      {q:'La densité de population se calcule avec…',o:['Nombre d’habitants ÷ superficie','Superficie ÷ habitants','Masse ÷ volume','Climat ÷ territoire'],a:'Nombre d’habitants ÷ superficie',e:'La densité mesure le nombre d’habitants par unité de superficie.'},
+      {q:'Un territoire en transition démographique connaît souvent…',o:['Une baisse de la natalité et une stabilisation de la population','Une croissance démographique infinie','Aucun changement','Une disparition des villes'],a:'Une baisse de la natalité et une stabilisation de la population',e:'La transition démographique associe généralement une baisse des taux de mortalité puis de natalité.'},
+      {q:'Une ressource naturelle est…',o:['Un élément naturel utilisé par les humains','Toujours une matière transformée','Une invention','Une donnée statistique'],a:'Un élément naturel utilisé par les humains',e:'Elle peut être renouvelable ou non renouvelable.'},
+      {q:'L’étalement urbain désigne…',o:['Une extension des zones construites','Une ville qui devient plus petite','Une baisse de population','Une montée du désert'],a:'Une extension des zones construites',e:'Il correspond souvent à une expansion horizontale des villes.'},
+      {q:'Une zone périurbaine se trouve…',o:['À la périphérie des villes','Au centre exact d’un désert','Sous la terre','Sur une île sans ville'],a:'À la périphérie des villes',e:'Elle forme une zone intermédiaire entre l’espace urbain et rural.'},
+      {q:'Quelle échelle est adaptée à une étude mondiale?',o:['Petite échelle','Grande échelle','Échelle humaine uniquement','Aucune échelle'],a:'Petite échelle',e:'Une petite échelle représente de grands territoires avec peu de détails.'},
+      {q:'Une ville peut concentrer…',o:['Emplois, services et population','Seulement des champs','Seulement des forêts','Aucune infrastructure'],a:'Emplois, services et population',e:'Les villes sont des pôles économiques, sociaux et institutionnels.'},
+      {q:'L’aménagement durable cherche à…',o:['Répondre aux besoins présents sans compromettre l’avenir','Utiliser toutes les ressources immédiatement','Développer sans tenir compte de l’environnement','Ignorer les communautés'],a:'Répondre aux besoins présents sans compromettre l’avenir',e:'L’aménagement durable équilibre besoins sociaux, économiques et environnementaux.'}
+    ]
+  },
+  {
+    id:'sec2_amerique',name:'Peuples et Amérique',icon:'🏛️',color:'#7c2d12',
+    desc:'Cultures autochtones, colonisation, commerce et sociétés canadiennes',
+    qs:[
+      {q:'Avant l’arrivée des Européens, les peuples autochtones…',o:['N’avaient aucune culture','N’avaient pas de sociétés organisées','Vivaient dans des sociétés variées et organisées','Habitaient seulement les villes'],a:'Vivaient dans des sociétés variées et organisées',e:'Ils possédaient des langues, institutions, territoires, réseaux commerciaux et systèmes politiques propres.'},
+      {q:'Quel mot désigne les descendants des Premières Nations, des Inuit et des Métis?',o:['Communautés autochtones','Immigrants uniquement','Explorateurs','Colons uniquement'],a:'Communautés autochtones',e:'Le terme couvre les peuples dont les cultures sont antérieures à la colonisation.'},
+      {q:'Le commerce des fourrures a surtout été marqué par…',o:['Une isolation totale','Des échanges et des alliances avec des communautés locales','L’absence de transport','Une égalité parfaite'],a:'Des échanges et des alliances avec des communautés locales',e:'Les commerçants européens dépendaient fortement des connaissances et réseaux autochtones.'},
+      {q:'La colonisation européenne a entraîné…',o:['Seulement des échanges positifs','Des transformations profondes et souvent imposées','Aucun changement territorial','Une fin immédiate des identités autochtones'],a:'Des transformations profondes et souvent imposées',e:'Elle a entraîné conflits, maladies, déplacements, changements économiques et politiques.'},
+      {q:'Une source primaire est créée…',o:['À l’époque étudiée ou par un témoin direct','Des décennies plus tard uniquement','Uniquement par des manuels','Après toute interprétation'],a:'À l’époque étudiée ou par un témoin direct',e:'Une source primaire peut être un journal, une carte, un objet ou un témoignage.'},
+      {q:'Une source secondaire est…',o:['Une interprétation réalisée après les événements','Toujours plus fiable','Toujours contemporaine','Une trace matérielle directe'],a:'Une interprétation réalisée après les événements',e:'Les articles historiques et manuels sont souvent des sources secondaires.'},
+      {q:'Pourquoi les cartes doivent-elles être interprétées avec esprit critique?',o:['Elles peuvent refléter les intérêts de leurs auteurs','Toutes les cartes sont neutres','Elles ne montrent jamais de territoire','Les cartes sont des récits sans données'],a:'Elles peuvent refléter les intérêts de leurs auteurs',e:'Projection, titre, symboles et choix cartographiques peuvent transmettre un point de vue.'},
+      {q:'Le terme Métis désigne…',o:['Une identité distincte issue de mariages et relations entre peuples autochtones et non autochtones','Tous les Européens','Tous les Amérindiens','Uniquement les explorateurs'],a:'Une identité distincte issue de mariages et relations entre peuples autochtones et non autochtones',e:'Les Métis constituent un peuple distinct avec leurs propres cultures, langues et institutions.'},
+      {q:'L’alliance franco-autochtone était importante pour…',o:['Le commerce et les relations militaires','Seulement le tourisme','Construire des pyramides','Effacer les cultures'],a:'Le commerce et les relations militaires',e:'Elle permettait aussi de connaître les territoires et de négocier des alliances.'},
+      {q:'Une société coloniale est surtout caractérisée par…',o:['L’absence de pouvoir européen','Une domination imposée à une société déjà présente','Une société sans territoire','Une population uniforme'],a:'Une domination imposée à une société déjà présente',e:'Les colonies impliquent une présence européenne et des transformations imposées aux peuples locaux.'}
+    ]
+  },
+  {
+    id:'sec2_revolution',name:'Révolutions et changements',icon:'🏭',color:'#dc2626',
+    desc:'Révolution industrielle, urbain, société et nouveaux modes de vie',
+    qs:[
+      {q:'La révolution industrielle a surtout modifié…',o:['Les modes de production','Uniquement les cartes','Seulement les religions','Aucune organisation sociale'],a:'Les modes de production',e:'Elle introduit les machines, la manufacture et les grandes entreprises.'},
+      {q:'Quelle invention a accéléré le transport au XIXe siècle?',o:['Le train à vapeur','Le modem','L’avion','Le téléphone portable'],a:'Le train à vapeur',e:'Les chemins de fer ont transformé les déplacements de marchandises et de personnes.'},
+      {q:'L’industrialisation a favorisé…',o:['La croissance des villes','La diminution de toutes les villes','La fin du travail','La disparition des échanges'],a:'La croissance des villes',e:'Les ouvriers ont souvent migré vers les centres industriels.'},
+      {q:'Le travail en usine se caractérise souvent par…',o:['Des horaires stricts et une division du travail','L’absence de responsable','Aucun produit','Une indépendance totale'],a:'Des horaires stricts et une division du travail',e:'La mécanisation et la production en série rendent les horaires et tâches plus standardisés.'},
+      {q:'Quel problème est associé à l’urbanisation rapide?',o:['Surpeuplement et mauvais logements','Disparition des routes','Un climat uniforme','La fin de l’industrie'],a:'Surpeuplement et mauvais logements',e:'Au début de l’industrialisation, les quartiers ouvriers manquaient souvent d’hygiène et d’espace.'},
+      {q:'Les syndicats cherchent surtout à…',o:['Défendre les conditions de travail','Fermer toutes les écoles','Remplacer les gouvernements','Réduire tous les salaires'],a:'Défendre les conditions de travail',e:'Ils représentent les travailleurs pour négocier salaires, sécurité et horaires.'},
+      {q:'La mécanisation peut entraîner…',o:['Une augmentation de la production','Une baisse automatique des besoins humains','Aucune modification sociale','La fin de la main-d’œuvre'],a:'Une augmentation de la production',e:'Les machines peuvent produire plus vite et en plus grande quantité.'},
+      {q:'Un progrès technique peut avoir…',o:['Des avantages et des conséquences négatives','Seulement des avantages','Seulement des inconvénients','Aucun effet social'],a:'Des avantages et des conséquences négatives',e:'Il faut analyser les effets économiques, sociaux et environnementaux.'},
+      {q:'Une source photographique du XIXe siècle est utile pour…',o:['Observer des vêtements, lieux et technologies','Connaître tous les dialogues','Prouver une absence totale de biais','Voir l’avenir'],a:'Observer des vêtements, lieux et technologies',e:'La photo est une source importante, mais son cadrage peut aussi produire une interprétation.'},
+      {q:'L’urbanisation a modifié…',o:['Les modes de vie et les relations sociales','Seulement les animaux','Uniquement les saisons','Aucun territoire'],a:'Les modes de vie et les relations sociales',e:'Le travail, logement, transports et loisirs deviennent liés à la vie urbaine.'}
+    ]
+  },
+  {
+    id:'sec2_migrations',name:'Migrations et immigration',icon:'🧳',color:'#9333ea',
+    desc:'Mouvements de population, diversité, intégration et mémoire',
+    qs:[
+      {q:'Une migration est…',o:['Un déplacement durable d’une population','Seulement un voyage touristique','Une chaîne alimentaire','Une modification du climat'],a:'Un déplacement durable d’une population',e:'Elle peut être interne ou internationale.'},
+      {q:'Un facteur d’attraction est…',o:['Une raison qui attire vers un territoire','Une raison qui pousse à quitter','Un tremblement de terre seulement','Une loi sans effet'],a:'Une raison qui attire vers un territoire',e:'Exemples : emplois, sécurité, famille.'},
+      {q:'Un facteur de répulsion peut être…',o:['Un conflit ou manque d’emploi','Une opportunité économique','Une école attractive','Un climat agréable'],a:'Un conflit ou manque d’emploi',e:'Il pousse une personne à quitter son lieu d’origine.'},
+      {q:'Un immigrant est une personne qui…',o:['S’installe durablement dans un autre pays','Passe une journée en visite','Vit toujours dans son pays de naissance','A uniquement changé de maison'],a:'S’installe durablement dans un autre pays',e:'Un visiteur temporaire n’est pas nécessairement un immigrant.'},
+      {q:'La diversité culturelle peut enrichir une société par…',o:['Les langues, savoirs et pratiques','Uniquement les frontières','L’isolement complet','La suppression des traditions'],a:'Les langues, savoirs et pratiques',e:'La diversité favorise des échanges et nouvelles idées.'},
+      {q:'L’intégration implique…',o:['Une participation sociale tout en conservant certaines identités','Un effacement obligatoire des cultures','Une séparation totale','Une interdiction de parler'],a:'Une participation sociale tout en conservant certaines identités',e:'Elle suppose des liens avec les institutions et la société d’accueil.'},
+      {q:'La discrimination est…',o:['Un traitement injuste fondé sur des caractéristiques','Une différence normale','Une migration','Une statistique neutre'],a:'Un traitement injuste fondé sur des caractéristiques',e:'Elle peut être individuelle ou institutionnelle.'},
+      {q:'Une politique migratoire peut limiter…',o:['Qui peut entrer dans un pays','Les couleurs des cartes','Les saisons','Les mouvements tectoniques'],a:'Qui peut entrer dans un pays',e:'Elle peut fixer des critères économiques, familiaux ou humanitaires.'},
+      {q:'Les communautés migrantes participent souvent…',o:['À l’économie, à la culture et aux institutions','Seulement à l’architecture','À aucune vie publique','Uniquement aux conflits'],a:'À l’économie, à la culture et aux institutions',e:'Leur contribution est économique, culturelle, politique et sociale.'},
+      {q:'Pour étudier une migration, il faut considérer…',o:['Plusieurs causes et perspectives','Une seule cause','Seulement l’arrivée','Seulement le climat'],a:'Plusieurs causes et perspectives',e:'Les migrations sont complexes et influencées par plusieurs facteurs.'}
+    ]
+  },
+  {
+    id:'sec2_justice',name:'Citoyenneté et justice',icon:'⚖️',color:'#1e40af',
+    desc:'Démocratie, droits, responsabilités et participation citoyenne',
+    qs:[
+      {q:'Un citoyen participe à la démocratie surtout par…',o:['Le vote et la participation publique','L’absence de décision','Seulement les réseaux sociaux','La désobéissance automatique'],a:'Le vote et la participation publique',e:'La participation peut inclure vote, pétition, bénévolat et débats.'},
+      {q:'Un droit est…',o:['Une possibilité garantie à une personne','Une punition','Une obligation militaire','Une opinion'],a:'Une possibilité garantie à une personne',e:'Les droits sont protégés par des lois et institutions.'},
+      {q:'Une responsabilité citoyenne peut être…',o:['Respecter les lois','Ignorer les autres','Exploiter les ressources','Se retirer de toute société'],a:'Respecter les lois',e:'Les responsabilités soutiennent le vivre-ensemble.'},
+      {q:'La Charte québécoise protège notamment…',o:['Les droits et libertés fondamentales','Seulement les entreprises','Uniquement les routes','Les animaux seulement'],a:'Les droits et libertés fondamentales',e:'Elle encadre les droits humains dans la société québécoise.'},
+      {q:'La liberté d’expression permet surtout…',o:['De défendre des idées dans la loi','De nuire impunément','De supprimer tous les débats','De contourner les règles judiciaires'],a:'De défendre des idées dans la loi',e:'Elle existe avec des limites liées à la sécurité, aux droits et à la dignité.'},
+      {q:'Dans une démocratie représentative, les élus…',o:['Prennent des décisions au nom des citoyens','Dirigent sans élection','Ignorent les institutions','Sont nommés à vie automatiquement'],a:'Prennent des décisions au nom des citoyens',e:'Les citoyens choisissent des représentants par l’élection.'},
+      {q:'Une décision collective doit tenir compte…',o:['Des besoins et perspectives diverses','D’un seul individu uniquement','Du hasard seulement','De l’absence de débat'],a:'Des besoins et perspectives diverses',e:'Une prise de décision démocratique cherche à inclure des points de vue.'},
+      {q:'Un média peut influencer l’opinion par…',o:['Le choix des sujets et du vocabulaire','L’absence totale de titre','La suppression des lecteurs','La météo seulement'],a:'Le choix des sujets et du vocabulaire',e:'Il faut analyser les sources, faits, angles et possibles biais.'},
+      {q:'Une pétition est un moyen…',o:['De présenter une demande publique','D’élire directement un gouvernement','De juger une personne','De modifier un territoire physiquement'],a:'De présenter une demande publique',e:'Elle rassemble des signatures pour exprimer une demande.'},
+      {q:'La justice vise principalement…',o:['L’application équitable des lois','La vengeance obligatoire','L’élimination de tous les désaccords','La suppression des droits'],a:'L’application équitable des lois',e:'Elle cherche à faire respecter les droits dans le cadre de règles impartiales.'}
+    ]
+  }
 ];
 
 // ─── State ────────────────────────────────────────────────────
@@ -512,7 +595,7 @@ function showResults() {
   const col  = pct >= .8 ? '#10b981' : pct >= .6 ? '#06b6d4' : '#ef4444';
   const arc  = document.getElementById('score-arc');
   arc.setAttribute('stroke', col);
-  arc.setAttribute('stroke-dasharray', circ);
+   arc.setAttribute('stroke-dasharray', circ);
   arc.setAttribute('stroke-dashoffset', circ);
   document.getElementById('score-num').textContent = score;
   document.getElementById('score-num').style.color = col;

@@ -1,5 +1,5 @@
-// Quiz Family — Service Worker v4
-const CACHE_NAME = 'quiz-family-v4';
+// Quiz Family — Service Worker v5
+const CACHE_NAME = 'quiz-family-v5';
 
 const ASSETS = [
   './',
