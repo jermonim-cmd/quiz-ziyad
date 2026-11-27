@@ -62,10 +62,12 @@ body::before {
 .nav-tab.dec  { background: rgba(245,158,11,.12); color: #fcd34d; border: 1px solid rgba(245,158,11,.3); }
 .nav-tab.sci  { background: rgba(5,150,105,.22);  color: #6ee7b7; border: 1px solid rgba(5,150,105,.45); }
 .nav-tab.home { background: rgba(255,255,255,.07); color: var(--muted); border: 1px solid rgba(255,255,255,.12); }
+.nav-tab.fra { background: rgba(96,165,250,.12); color: #93c5fd; border: 1px solid rgba(96,165,250,.3); }
 .nav-tab.home:hover { background: rgba(255,255,255,.14); color: var(--text); }
 .nav-tab.geo:hover  { background: rgba(124,58,237,.3); }
 .nav-tab.dec:hover  { background: rgba(245,158,11,.25); }
 .nav-tab.sci:hover  { background: rgba(5,150,105,.38); }
+.nav-tab.fra:hover  { background: rgba(96,165,250,.25); }
 
 /* ── HOME ── */
 .home-header { text-align: center; padding: 88px 20px 20px; }
@@ -219,7 +221,7 @@ body::before {
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="accueil.html" class="back-btn">← Accueil</a><span class="nav-tab sci">🔬 Sciences · Secondaire 2</span></nav>
+<nav class="top-nav"><a href="accueil.html" class="nav-tab home">🏠 Accueil</a><a href="index.html#sec2_angles" class="nav-tab geo">📐 Géométrie</a><a href="index.html#algebre" class="nav-tab dec">🔢 Algèbre</a><span class="nav-tab sci">🔬 Sciences</span><a href="francais.html" class="nav-tab fra">📖 Français</a></nav>
 <div id="home-screen" class="screen active">
   <div class="home-header"><h1>🔬 SciQuiz</h1><p class="sub">Sciences et technologie · Secondaire 2 · Québec</p><div class="week-badge" id="week-badge"></div></div>
   <div class="topics-grid" id="topics-grid"></div>
