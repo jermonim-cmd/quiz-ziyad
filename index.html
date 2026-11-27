@@ -879,6 +879,11 @@ if ('serviceWorker' in navigator) {
       .catch(err => console.log('SW error:', err));
   });
 }
+
+// La page d'accueil familiale est maintenant la racine du site.
+if (!window.location.hash) {
+  window.location.replace('./accueil.html');
+}
 </script>
 </body>
 </html>
