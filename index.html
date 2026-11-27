@@ -6,7 +6,7 @@ TO use for quiz web hosting
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GéoQuiz — Géométrie Sec 1 · Ziyad</title>
+<title>Quiz Ziyad — Secondaire 2</title>
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -226,15 +226,16 @@ body::before {
 <!-- TOP NAV -->
 <nav class="top-nav">
   <span                   class="nav-tab geo">📐 Géométrie</span>
-  <a href="decimaux.html" class="nav-tab dec">🔢 Décimaux</a>
-  <a href="science.html"  class="nav-tab sci">🔬 Sciences</a>
+  <span class="nav-tab dec">🔢 Algèbre</span>
+  <span class="nav-tab sci">🔬 Sciences</span>
+  <span class="nav-tab geo" style="border-color:rgba(96,165,250,.35);color:#93c5fd">📖 Français</span>
 </nav>
 
 <!-- HOME -->
 <div id="home-screen" class="screen active">
   <div class="home-header">
-    <h1>📐 GéoQuiz</h1>
-    <p class="sub">Géométrie · Secondaire 1 · Québec</p>
+    <h1>🎓 Quiz Ziyad</h1>
+    <p class="sub">Géométrie, algèbre, sciences et français · Secondaire 2 · Québec</p>
     <div class="week-badge" id="week-badge"></div>
   </div>
   <div class="topics-grid" id="topics-grid"></div>
@@ -517,112 +518,159 @@ const TOPICS = [
     ]
   },
   {
-    id: 'polygones', name: 'Polygones réguliers', icon: '🔷', color: '#d97706',
-    desc: 'Noms, angles intérieurs et périmètre des polygones réguliers',
-    qs: [
-      { q:'Un polygone à 5 côtés s\'appelle un…', o:['Hexagone','Pentagone','Heptagone','Octogone'], a:'Pentagone',
-        e:'Penta = 5 en grec → pentagone.' },
-      { q:'Un hexagone a combien de côtés?', o:['5','6','7','8'], a:'6',
-        e:'Hexa = 6. Pensez aux alvéoles d\'une ruche!' },
-      { q:'Somme des angles intérieurs d\'un pentagone?', o:['360°','540°','720°','450°'], a:'540°',
-        e:'S = (n−2)×180° = (5−2)×180° = 540°.' },
-      { q:'Mesure de chaque angle intérieur d\'un hexagone régulier?', o:['108°','120°','135°','90°'], a:'120°',
-        e:'Somme = (6−2)×180° = 720°. Chaque angle = 720° ÷ 6 = 120°.' },
-      { q:'Périmètre d\'un hexagone régulier de côté 5 cm?', o:['25 cm','30 cm','36 cm','24 cm'], a:'30 cm',
-        e:'P = 6 × 5 = 30 cm.' },
-      { q:'Un octogone a combien de côtés?', o:['6','7','8','9'], a:'8',
-        e:'Octo = 8. Les panneaux d\'arrêt sont octogonaux!' },
-      { q:'Somme des angles intérieurs d\'un quadrilatère?', o:['180°','270°','360°','540°'], a:'360°',
-        e:'(4−2)×180° = 360°.' },
-      { q:'Mesure de chaque angle intérieur d\'un pentagone régulier?', o:['90°','108°','120°','135°'], a:'108°',
-        e:'540° ÷ 5 = 108°.' },
-      { q:'Un décagone a combien de côtés?', o:['8','9','10','12'], a:'10',
-        e:'Déca = 10 en grec.' },
-      { q:'Périmètre d\'un pentagone régulier de côté 8 cm?', o:['32 cm','40 cm','48 cm','35 cm'], a:'40 cm',
-        e:'P = 5 × 8 = 40 cm.' },
-      { q:'Somme des angles intérieurs d\'un triangle?', o:['90°','180°','270°','360°'], a:'180°',
-        e:'(3−2)×180° = 180°.' },
-      { q:'Mesure de chaque angle intérieur d\'un carré (polygone régulier à 4 côtés)?', o:['60°','90°','120°','180°'], a:'90°',
-        e:'360° ÷ 4 = 90°.' },
-      { q:'Somme des angles intérieurs d\'un octogone?', o:['720°','900°','1080°','1440°'], a:'1080°',
-        e:'(8−2)×180° = 1080°.' },
-      { q:'Un polygone régulier a…', o:['Côtés différents','Côtés égaux ET angles égaux','Seulement des côtés parallèles','Côtés perpendiculaires'], a:'Côtés égaux ET angles égaux',
-        e:'Régulier = équilatéral (côtés égaux) ET équiangle (angles égaux).' },
-      { q:'Périmètre d\'un octogone régulier de côté 4 cm?', o:['24 cm','32 cm','40 cm','16 cm'], a:'32 cm',
-        e:'P = 8 × 4 = 32 cm.' },
-      { q:'Un heptagone a combien de côtés?', o:['6','7','8','9'], a:'7',
-        e:'Hepta = 7 en grec.' },
-      { q:'Chaque angle d\'un triangle équilatéral mesure…', o:['45°','60°','90°','120°'], a:'60°',
-        e:'180° ÷ 3 = 60°.' },
-      { q:'Somme des angles intérieurs d\'un hexagone?', o:['540°','720°','900°','360°'], a:'720°',
-        e:'(6−2)×180° = 720°.' },
-      { q:'Quel polygone régulier a chaque angle intérieur = 135°?', o:['Hexagone','Heptagone','Octogone','Décagone'], a:'Octogone',
-        e:'(n−2)×180°/n = 135° → n = 8 → octogone.' },
-      { q:'Un polygone à 12 côtés s\'appelle un…', o:['Décagone','Dodécagone','Tridécagone','Hendécagone'], a:'Dodécagone',
-        e:'Dodéca = 12 en grec.' },
-      { q:'Périmètre d\'un décagone régulier de côté 3 cm?', o:['20 cm','27 cm','30 cm','33 cm'], a:'30 cm',
-        e:'P = 10 × 3 = 30 cm.' },
-      { q:'Mesure de chaque angle d\'un décagone régulier?', o:['144°','150°','135°','160°'], a:'144°',
-        e:'(10−2)×180° = 1440°. 1440° ÷ 10 = 144°.' },
-      { q:'Vrai ou faux : Un rectangle est toujours un polygone régulier.', o:['Vrai','Faux'], a:'Faux',
-        e:'Un rectangle a des angles égaux mais ses 4 côtés ne sont pas tous égaux (sauf s\'il est carré).' }
+    id:'sec2_angles', name:'Angles et droites', icon:'📐', color:'#7c3aed',
+    desc:'Angles isométriques, parallèles, sécantes et démonstrations',
+    qs:[
+      {q:'Deux droites coupées par une sécante forment des angles alternes-internes égaux. Que peut-on conclure?',o:['Les droites sont perpendiculaires','Les droites sont parallèles','Les droites sont sécantes','Les droites sont concourantes'],a:'Les droites sont parallèles',e:'Des angles alternes-internes isométriques indiquent que les droites coupées par la sécante sont parallèles.'},
+      {q:'Si deux angles correspondants sont isométriques, les droites sont…',o:['Parallèles','Perpendiculaires','Confondues','Sécantes seulement'],a:'Parallèles',e:'Des angles correspondants égaux sont une propriété caractéristique de deux droites parallèles coupées par une sécante.'},
+      {q:'Si ∠A = 42° et ∠B est son complément, alors ∠B = ?',o:['48°','138°','42°','90°'],a:'48°',e:'Deux angles complémentaires ont une somme de 90° : 90° − 42° = 48°.'},
+      {q:'Si ∠A = 118°, son supplément vaut…',o:['62°','72°','118°','242°'],a:'62°',e:'Deux angles supplémentaires ont une somme de 180° : 180° − 118° = 62°.'},
+      {q:'La somme des angles intérieurs d\'un triangle vaut…',o:['90°','180°','270°','360°'],a:'180°',e:'Dans tout triangle euclidien, la somme des trois angles intérieurs est 180°.'},
+      {q:'Deux angles opposés par le sommet sont…',o:['Complémentaires','Supplémentaires','Isométriques','Adjacents'],a:'Isométriques',e:'Les angles opposés par le sommet ont toujours la même mesure.'},
+      {q:'Dans deux droites parallèles, les angles co-internes sont…',o:['Égaux','Complémentaires','Supplémentaires','Opposés par le sommet'],a:'Supplémentaires',e:'Les angles co-internes situés du même côté de la sécante forment une somme de 180°.'},
+      {q:'Un angle extérieur d\'un triangle égale…',o:['La somme des deux angles intérieurs opposés','Toujours 90°','La moitié de l\'angle intérieur','La somme des trois angles'],a:'La somme des deux angles intérieurs opposés',e:'Le théorème de l\'angle extérieur affirme que sa mesure égale la somme des deux angles intérieurs non adjacents.'},
+      {q:'Si l\'angle au sommet d\'un triangle isocèle vaut 50°, que valent les angles à la base?',o:['65° chacun','50° chacun','130° chacun','55° chacun'],a:'65° chacun',e:'Les deux angles à la base sont égaux : (180° − 50°) ÷ 2 = 65°.'},
+      {q:'Une droite coupe deux droites parallèles. Quelle relation existe entre les angles alternes-externes?',o:['Ils sont égaux','Ils sont complémentaires','Ils sont supplémentaires','Ils sont adjacents'],a:'Ils sont égaux',e:'Les angles alternes-externes formés par une sécante et deux parallèles sont isométriques.'}
     ]
   },
   {
-    id: 'transformations', name: 'Transformations géométriques', icon: '🔄', color: '#be185d',
-    desc: 'Translation, réflexion et rotation dans le plan cartésien',
-    qs: [
-      { q:'Lors d\'une translation, chaque point est déplacé…', o:['De distances différentes','De la même distance et direction','Autour d\'un centre fixe','En miroir'], a:'De la même distance et direction',
-        e:'La translation déplace chaque point du même vecteur : même direction, sens et distance.' },
-      { q:'La réflexion produit…', o:['Une rotation de 180°','Un agrandissement','Le miroir de la figure par rapport à un axe','Un déplacement vers la droite'], a:'Le miroir de la figure par rapport à un axe',
-        e:'Réflexion (symétrie axiale) = image miroir par rapport à l\'axe de réflexion.' },
-      { q:'La rotation tourne une figure autour d\'un point fixe appelé…', o:['Axe','Vecteur','Centre de rotation','Pôle'], a:'Centre de rotation',
-        e:'Tous les points tournent du même angle autour du centre de rotation.' },
-      { q:'Laquelle conserve la forme ET la taille?', o:['Dilatation','Agrandissement','Translation','Réduction'], a:'Translation',
-        e:'La translation est une isométrie : longueurs et angles sont conservés.' },
-      { q:'Vrai ou faux : Lors d\'une réflexion, la figure et son image sont symétriques par rapport à l\'axe.', o:['Vrai','Faux'], a:'Vrai',
-        e:'C\'est la définition même de la réflexion (symétrie axiale).' },
-      { q:'A(2, 3) est translaté de (+4, +1). Coordonnées de A\'?', o:['(6, 4)','(6, 2)','(2, 7)','(-2, 2)'], a:'(6, 4)',
-        e:'A\'(2+4, 3+1) = A\'(6, 4).' },
-      { q:'B(5, 2) réfléchi par rapport à l\'axe des y → B\' = ?', o:['(5, -2)','(-5, 2)','(-5, -2)','(2, 5)'], a:'(-5, 2)',
-        e:'Réflexion / axe y : (x, y) → (−x, y). B(5,2) → B\'(−5, 2).' },
-      { q:'C(3, -4) réfléchi par rapport à l\'axe des x → C\' = ?', o:['(-3, 4)','(3, 4)','(-3, -4)','(4, -3)'], a:'(3, 4)',
-        e:'Réflexion / axe x : (x, y) → (x, −y). C(3,−4) → C\'(3, 4).' },
-      { q:'Une rotation de 360° donne…', o:['La figure retournée','La figure réfléchie','La figure identique à l\'originale','Une figure plus grande'], a:'La figure identique à l\'originale',
-        e:'Un tour complet (360°) ramène la figure à sa position de départ.' },
-      { q:'La réflexion est aussi nommée…', o:['Rotation','Symétrie axiale','Translation','Homothétie'], a:'Symétrie axiale',
-        e:'Réflexion = symétrie axiale = image miroir.' },
-      { q:'Lors d\'une réflexion, chaque point et son image sont…', o:['À distances différentes de l\'axe','À la même distance de l\'axe','Confondus sur l\'axe','À distance proportionnelle'], a:'À la même distance de l\'axe',
-        e:'Point et image sont équidistants de l\'axe et la perpendiculaire à l\'axe les relie.' },
-      { q:'D(0, 5) translaté de (−3, −2) → D\' = ?', o:['(3, 3)','(-3, 3)','(-3, 7)','(3, 7)'], a:'(-3, 3)',
-        e:'D\'(0−3, 5−2) = D\'(−3, 3).' },
-      { q:'Une translation est définie par un…', o:['Axe','Angle et centre','Vecteur','Rapport'], a:'Vecteur',
-        e:'Le vecteur de translation indique direction, sens et distance du déplacement.' },
-      { q:'Vrai ou faux : Une rotation de 180° = une symétrie centrale.', o:['Vrai','Faux'], a:'Vrai',
-        e:'La symétrie centrale (demi-tour) est bien une rotation de 180° autour d\'un centre.' },
-      { q:'E(4, 1) tourné de 90° dans le sens horaire autour de l\'origine → E\' = ?', o:['(-1, 4)','(1, -4)','(-4, -1)','(1, 4)'], a:'(1, -4)',
-        e:'Rotation 90° horaire : (x, y) → (y, −x). E(4,1) → E\'(1, −4).' },
-      { q:'La figure et son image par translation sont…', o:['Similaires mais de tailles différentes','Congruentes','Perpendiculaires','Symétriques par rapport à un axe'], a:'Congruentes',
-        e:'La translation est une isométrie → figures congruentes (même forme et taille).' },
-      { q:'Quel élément reste fixe lors d\'une rotation?', o:['L\'axe','Le vecteur','Le centre de rotation','Tous les points'], a:'Le centre de rotation',
-        e:'Le centre de rotation est le seul point qui ne bouge pas.' },
-      { q:'F(3, 7) réfléchi par rapport à la droite y = x → F\' = ?', o:['(7, 3)','(-7, -3)','(3, 7)','(-3, -7)'], a:'(7, 3)',
-        e:'Réflexion / y = x : (x, y) → (y, x). F(3,7) → F\'(7, 3).' },
-      { q:'Quelle transformation déplace la figure sans changer son orientation?', o:['Réflexion','Rotation','Translation','Symétrie centrale'], a:'Translation',
-        e:'La translation ne retourne pas la figure → l\'orientation est conservée.' },
-      { q:'Une figure et son image par une isométrie sont…', o:['La même aire seulement','Congruentes (mêmes côtés et angles)','L\'une plus grande que l\'autre','Sans relation'], a:'Congruentes (mêmes côtés et angles)',
-        e:'Toute isométrie conserve distances et angles → figures congruentes.' },
-      { q:'G(−2, 3) réfléchi par rapport à l\'axe des y → G\' = ?', o:['(2, 3)','(−2, −3)','(2, −3)','(3, −2)'], a:'(2, 3)',
-        e:'Réflexion / axe y : (x,y)→(−x,y). G(−2,3) → G\'(2,3).' },
-      { q:'H(1, −5) translaté de (+3, +4) → H\' = ?', o:['(4, -1)','(-2, -1)','(4, 1)','(-4, 1)'], a:'(4, -1)',
-        e:'H\'(1+3, −5+4) = H\'(4, −1).' },
-      { q:'Lors d\'une réflexion, la forme de la figure…', o:['Change','Reste identique','S\'agrandit','Se réduit'], a:'Reste identique',
-        e:'La réflexion est une isométrie → la forme et la taille sont conservées.' }
+    id:'sec2_triangules', name:'Triangles et Pythagore', icon:'🔺', color:'#dc2626',
+    desc:'Congruence, triangles semblables, Pythagore et relations métriques',
+    qs:[
+      {q:'Dans un triangle rectangle, quelle formule exprime le théorème de Pythagore?',o:['a² = b² + c²','a = b + c','a² = b + c','a² + b² = c² seulement avec c comme hypoténuse'],a:'a² + b² = c² seulement avec c comme hypoténuse',e:'Si c est l\'hypoténuse, les carrés des cathètes s\'additionnent pour égaler le carré de l\'hypoténuse.'},
+      {q:'Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Est-il rectangle?',o:['Oui','Non','Seulement si les côtés sont égaux','Impossible à déterminer'],a:'Oui',e:'6² + 8² = 36 + 64 = 100 = 10², donc il satisfait le théorème de Pythagore.'},
+      {q:'L\'hypoténuse d\'un triangle rectangle mesure 13 cm et une cathète 5 cm. L\'autre cathète vaut…',o:['8 cm','12 cm','18 cm','√194 cm'],a:'12 cm',e:'13² − 5² = 169 − 25 = 144, donc √144 = 12 cm.'},
+      {q:'Deux triangles semblables ont leurs angles…',o:['Tous différents','Homologues isométriques','Supplémentaires','Tous droits'],a:'Homologues isométriques',e:'Les triangles semblables ont des angles homologues égaux et des côtés homologues proportionnels.'},
+      {q:'Dans deux triangles semblables, le rapport des longueurs est 3. Le rapport des aires est…',o:['3','6','9','27'],a:'9',e:'Les longueurs sont dans un rapport k; les aires sont dans un rapport k². Ici k² = 3² = 9.'},
+      {q:'Quel cas permet d\'établir la congruence de deux triangles?',o:['AAA','A-A-A','CCC','CAC'],a:'CCC',e:'CCC signifie que les trois côtés homologues sont isométriques. AAA prouve seulement la similitude.'},
+      {q:'Quel cas signifie deux côtés isométriques et l\'angle compris isométrique?',o:['CAC','AA','CCC','ACA'],a:'CAC',e:'CAC est le cas côté-angle-côté de congruence des triangles.'},
+      {q:'Un triangle dont les longueurs sont 5, 12 et 13 est…',o:['Équilatéral','Rectangle','Équilatéral obtus','Isocèle seulement'],a:'Rectangle',e:'5² + 12² = 25 + 144 = 169 = 13², donc le triangle est rectangle.'},
+      {q:'Dans un triangle rectangle, la hauteur relative à l\'hypoténuse forme…',o:['Deux petits triangles semblables au grand','Deux carrés','Deux cercles','Deux trapèzes'],a:'Deux petits triangles semblables au grand',e:'La hauteur issue de l\'angle droit produit deux triangles rectangles semblables au triangle initial.'},
+      {q:'Si ABC ~ DEF avec AB = 4 cm, DE = 12 cm, le rapport de similitude DE:AB vaut…',o:['2','3','4','6'],a:'3',e:'Le rapport est DE ÷ AB = 12 ÷ 4 = 3.'}
+    ]
+  },
+  {
+    id:'sec2_cercle', name:'Cercle et disque', icon:'⭕', color:'#059669',
+    desc:'Arcs, secteurs, angles au centre et aires',
+    qs:[
+      {q:'L\'aire d\'un disque de rayon r vaut…',o:['2πr','πr²','πd','r² ÷ π'],a:'πr²',e:'L\'aire d\'un disque est A = πr².'},
+      {q:'La circonférence d\'un cercle de rayon r vaut…',o:['πr²','2πr','πr','r²'],a:'2πr',e:'La circonférence est C = 2πr.'},
+      {q:'Un angle au centre interceptant un arc mesure…',o:['Lamoitié de l\'arc','Toujours 90°','Le double de l\'angle inscrit','Autant que l\'arc en degrés'],a:'Autant que l\'arc en degrés',e:'La mesure d\'un angle au centre égale la mesure en degrés de l\'arc qu\'il intercepte.'},
+      {q:'Un angle inscrit interceptant le même arc qu\'un angle au centre vaut…',o:['Le double','La moitié','Le triple','La même mesure'],a:'La moitié',e:'Un angle inscrit mesure la moitié de l\'angle au centre interceptant le même arc.'},
+      {q:'Un angle inscrit qui intercepte un diamètre vaut…',o:['45°','60°','90°','180°'],a:'90°',e:'Un angle inscrit interceptant un demi-cercle est un angle droit.'},
+      {q:'L\'aire d\'un secteur de rayon 6 cm et d\'angle au centre 60° vaut…',o:['6π cm²','12π cm²','36π cm²','π cm²'],a:'6π cm²',e:'A = (60 ÷ 360) × π × 6² = (1 ÷ 6) × 36π = 6π cm².'},
+      {q:'Quelle est la longueur d\'un arc de 90° dans un cercle de rayon 4 cm?',o:['π cm','2π cm','4π cm','8π cm'],a:'2π cm',e:'L = (90 ÷ 360) × 2π × 4 = (1 ÷ 4) × 8π = 2π cm.'},
+      {q:'Une corde est…',o:['Un segment reliant deux points du cercle','Une droite passant par le centre seulement','Une demi-droite tangentielle','Une portion extérieure'],a:'Un segment reliant deux points du cercle',e:'Une corde est un segment dont les extrémités appartiennent au cercle.'},
+      {q:'Si le diamètre vaut 16 cm, le rayon vaut…',o:['4 cm','8 cm','16 cm','32 cm'],a:'8 cm',e:'Le rayon est la moitié du diamètre : 16 ÷ 2 = 8 cm.'},
+      {q:'Deux angles inscrits interceptant le même arc sont…',o:['Supplémentaires','Isométriques','Complémentaires','Opposés'],a:'Isométriques',e:'Tous les angles inscrits interceptant le même arc ont la même mesure.'}
+    ]
+  },
+  {
+    id:'sec2_quadrilateres', name:'Quadrilatères et périmètres', icon:'⬛', color:'#0891b2',
+    desc:'Propriétés, aire, diagonales et démonstrations',
+    qs:[
+      {q:'La somme des angles intérieurs d\'un quadrilatère vaut…',o:['180°','270°','360°','540°'],a:'360°',e:'Deux triangles peuvent remplir un quadrilatère, donc 2 × 180° = 360°.'},
+      {q:'Dans un parallélogramme, les côtés opposés sont…',o:['Perpendiculaires','Isométriques et parallèles','Toujours égaux aux diagonales','Seulement parallèles'],a:'Isométriques et parallèles',e:'Les côtés opposés d\'un parallélogramme sont parallèles et de même longueur.'},
+      {q:'Les diagonales d\'un parallélogramme…',o:['Se coupent en leur milieu','Sont perpendiculaires','Sont toujours égales','Sont parallèles'],a:'Se coupent en leur milieu',e:'Cette propriété caractérise les diagonales d\'un parallélogramme.'},
+      {q:'L\'aire d\'un trapèze vaut…',o:['(B+b)h ÷ 2','Bh','B+b+h','B×b×h'],a:'(B+b)h ÷ 2',e:'On additionne les bases, on multiplie par la hauteur, puis on divise par 2.'},
+      {q:'Les diagonales d\'un losange sont…',o:['Perpendiculaires','Toujours égales','Parallèles','Seulement égales dans un carré'],a:'Perpendiculaires',e:'Dans un losange, les diagonales sont perpendiculaires et se coupent en leur milieu.'},
+      {q:'Les diagonales d\'un rectangle sont…',o:['Perpendiculaires','Égales','Toujours plus courtes que les côtés','Parallèles'],a:'Égales',e:'Les diagonales d\'un rectangle ont la même longueur et se coupent en leur milieu.'},
+      {q:'Quel quadrilatère possède exactement une paire de côtés parallèles?',o:['Parallélogramme','Trapèze','Rectangle','Losange'],a:'Trapèze',e:'Un trapèze possède au moins une paire de côtés opposés parallèles; au niveau secondaire 2, on distingue souvent exactement une paire.'},
+      {q:'Un carré possède…',o:['Seulement 4 côtés égaux','Seulement 4 angles droits','Les propriétés du rectangle et du losange','Seulement des diagonales perpendiculaires'],a:'Les propriétés du rectangle et du losange',e:'Le carré est à la fois un rectangle et un losange.'},
+      {q:'L\'aire d\'un losange avec diagonales d₁ et d₂ vaut…',o:['d₁d₂','d₁d₂ ÷ 2','2d₁d₂','d₁+d₂'],a:'d₁d₂ ÷ 2',e:'A = (d₁ × d₂) ÷ 2.'},
+      {q:'Un quadrilatère dont les quatre côtés sont égaux est un…',o:['Rectangle','Losange','Trapèze','Parallélogramme quelconque'],a:'Losange',e:'La définition du losange est un quadrilatère ayant quatre côtés isométriques.'}
+    ]
+  },
+  {
+    id:'sec2_transformations', name:'Transformations', icon:'🔄', color:'#be185d',
+    desc:'Homothéties, rotations, réflexions et translations',
+    qs:[
+      {q:'Une homothétie de rapport k change les longueurs par…',o:['k²','k','1÷k','k−1'],a:'k',e:'Une homothétie de rapport k multiplie toutes les longueurs par |k|.'},
+      {q:'Une homothétie de rapport k multiplie les aires par…',o:['k','k²','2k','k³'],a:'k²',e:'Les longueurs sont multipliées par k et les aires par k².'},
+      {q:'Une homothétie de rapport −2 transforme une figure en…',o:['Une réduction','Un agrandissement retourné','Une translation','Une réflexion miroir uniquement'],a:'Un agrandissement retourné',e:'La valeur absolue 2 agrandit la figure; le signe négatif inverse la direction autour du centre.'},
+      {q:'Une translation est définie par…',o:['Un vecteur','Une droite seule','Un rapport seulement','Un centre et un rapport'],a:'Un vecteur',e:'Le vecteur indique la direction, le sens et la distance du déplacement.'},
+      {q:'Une rotation conserve…',o:['Les longueurs et les angles','Seulement les longueurs','Seulement les angles','Seulement les aires'],a:'Les longueurs et les angles',e:'Une rotation est une isométrie : elle conserve les distances et les mesures d\'angles.'},
+      {q:'Une rotation de 180° autour de l\'origine transforme (x,y) en…',o:['(−x,−y)','(y,x)','(x,−y)','(−y,x)'],a:'(−x,−y)',e:'Le demi-tour change les deux coordonnées de signe.'},
+      {q:'Une réflexion par rapport à l\'axe des x transforme (x,y) en…',o:['(−x,y)','(x,−y)','(y,x)','(−x,−y)'],a:'(x,−y)',e:'Sur l\'axe des x, l\'abscisse reste identique et l\'ordonnée change de signe.'},
+      {q:'Une translation de (+5,−2) appliquée à (3,4) donne…',o:['(8,2)','(−2,6)','(8,6)','(2,2)'],a:'(8,2)',e:'(3+5, 4−2) = (8,2).'},
+      {q:'Une homothétie de rapport ½ produit…',o:['Une réduction','Un agrandissement','Une rotation','Une réflexion'],a:'Une réduction',e:'Comme 0 < ½ < 1, les longueurs sont réduites.'},
+      {q:'Une transformation qui conserve les longueurs est appelée…',o:['Homothétie','Isométrie','Dilatation','Affinité'],a:'Isométrie',e:'Les translations, rotations et réflexions sont des isométries.'}
+    ]
+  },
+  {
+    id:'sec2_polygones', name:'Polygones réguliers', icon:'🔷', color:'#d97706',
+    desc:'Angles intérieurs, périmètres et isométries',
+    qs:[
+      {q:'La somme des angles intérieurs d\'un polygone à n côtés vaut…',o:['n × 180°','(n−2) × 180°','(n−2) × 90°','360°n'],a:'(n−2) × 180°',e:'Un polygone à n côtés peut être divisé en n−2 triangles.'},
+      {q:'La somme des angles intérieurs d\'un hexagone vaut…',o:['540°','720°','900°','360°'],a:'720°',e:'(6−2) × 180° = 720°.'},
+      {q:'Chaque angle intérieur d\'un octogone régulier vaut…',o:['120°','135°','140°','150°'],a:'135°',e:'Somme = 1080°; divisée par 8, cela donne 135°.'},
+      {q:'Chaque angle extérieur d\'un décagone régulier vaut…',o:['36°','45°','72°','144°'],a:'36°',e:'La somme des angles extérieurs vaut 360° : 360° ÷ 10 = 36°.'},
+      {q:'Le périmètre d\'un pentagone régulier de côté 7 cm vaut…',o:['35 cm','42 cm','49 cm','28 cm'],a:'35 cm',e:'P = 5 × 7 = 35 cm.'},
+      {q:'Combien de côtés possède un dodécagone?',o:['10','11','12','14'],a:'12',e:'Dodéca signifie douze.'},
+      {q:'Un polygone régulier est…',o:['Équilatéral seulement','Équiangle seulement','Équilatéral et équiangle','À côtés parallèles seulement'],a:'Équilatéral et équiangle',e:'Tous ses côtés sont isométriques et tous ses angles sont isométriques.'},
+      {q:'Chaque angle intérieur d\'un pentagone régulier vaut…',o:['108°','110°','120°','135°'],a:'108°',e:'(5−2) × 180° = 540°; 540° ÷ 5 = 108°.'},
+      {q:'L\'angle au centre d\'un polygone régulier à n côtés vaut…',o:['180° ÷ n','360° ÷ n','n ÷ 360°','(n−2)×180°'],a:'360° ÷ n',e:'Les angles au centre sont égaux et divisent 360° en n parties.'},
+      {q:'Un hexagone régulier a un angle au centre de…',o:['30°','45°','60°','72°'],a:'60°',e:'360° ÷ 6 = 60°.'}
     ]
   }
 ];
 
-// ─── State ────────────────────────────────────────────────────
+const TOPICS_SEC2 = TOPICS.filter(topic => topic.id.startsWith('sec2_'));
+
+const SUBJECT_TOPICS = [
+  {
+    id:'algebre', name:'Algèbre', icon:'🔢', color:'#2563eb',
+    desc:'Expressions, équations, fonctions et mise en situation',
+    qs:[
+      {q:'Quelle est la valeur de 3x + 2 lorsque x = 4?',o:['14','10','12','20'],a:'14',e:'3 × 4 + 2 = 12 + 2 = 14.'},
+      {q:'Résous : x + 7 = 15.',o:['x = 22','x = 8','x = 7','x = 15'],a:'x = 8',e:'x = 15 − 7 = 8.'},
+      {q:'Résous : 4x = 28.',o:['x = 112','x = 24','x = 7','x = 4'],a:'x = 7',e:'On divise 28 par 4.'},
+      {q:'Dans y = 3x + 1, que vaut y si x = 2?',o:['5','7','6','8'],a:'7',e:'y = 3 × 2 + 1 = 7.'},
+      {q:'Réduis : 5x + 3x − 2x.',o:['6x','10x','4x','5x'],a:'6x',e:'5 + 3 − 2 = 6.'},
+      {q:'Résous : 2x − 5 = 11.',o:['x = 3','x = 8','x = 16','x = 6'],a:'x = 8',e:'2x = 16, donc x = 8.'},
+      {q:'Quel est le terme constant dans 2x² − 7x + 9?',o:['2','−7','9','x'],a:'9',e:'Le terme constant ne contient aucune variable.'},
+      {q:'Dans y = −2x + 6, quelle est la pente?',o:['−2','6','2','−6'],a:'−2',e:'Dans y = mx + b, la pente est m = −2.'},
+      {q:'Factorise : 6x + 12.',o:['6(x + 2)','2(3x)','6(x + 12)','3(2x + 4)'],a:'6(x + 2)',e:'Le facteur commun est 6.'},
+      {q:'Résous : 3(x + 2) = 15.',o:['x = 3','x = 5','x = 2','x = 9'],a:'x = 3',e:'x + 2 = 5, donc x = 3.'}
+    ]
+  },
+  {
+    id:'sciences', name:'Sciences', icon:'🔬', color:'#059669',
+    desc:'Chimie, physique, vivant, énergie et environnement',
+    qs:[
+      {q:'Quel est le symbole chimique de l’oxygène?',o:['O','Ox','Og','Oy'],a:'O',e:'Le symbole officiel de l’oxygène est O.'},
+      {q:'Quelle unité mesure habituellement la force?',o:['Le joule','Le watt','Le newton','Le litre'],a:'Le newton',e:'La force se mesure en newtons.'},
+      {q:'Quel processus permet aux plantes de produire du glucose?',o:['La respiration','La photosynthèse','La fermentation','La digestion'],a:'La photosynthèse',e:'La photosynthèse produit du glucose à partir de la lumière, de l’eau et du CO₂.'},
+      {q:'Quel gaz les plantes absorbent-elles?',o:['Oxygène','Azote','Dioxyde de carbone','Hydrogène'],a:'Dioxyde de carbone',e:'Le CO₂ est utilisé lors de la photosynthèse.'},
+      {q:'Quel changement correspond à la fusion?',o:['Solide vers liquide','Liquide vers gaz','Gaz vers liquide','Liquide vers solide'],a:'Solide vers liquide',e:'La fusion est le passage du solide au liquide.'},
+      {q:'Quelle particule de l’atome porte une charge positive?',o:['Électron','Proton','Neutron','Molécule'],a:'Proton',e:'Les protons sont positifs.'},
+      {q:'Quelle formule représente la densité?',o:['d = m ÷ V','d = m × V','d = V ÷ m','d = m + V'],a:'d = m ÷ V',e:'La densité est égale à la masse divisée par le volume.'},
+      {q:'Quel exemple illustre une réaction chimique?',o:['Fondre de la glace','Couper du papier','Faire rouiller du fer','Casser un crayon'],a:'Faire rouiller du fer',e:'La rouille forme une nouvelle substance.'},
+      {q:'Quel passage correspond à la vaporisation?',o:['Condensation','Liquide vers gaz','Gaz vers liquide','Solide vers liquide'],a:'Liquide vers gaz',e:'La vaporisation fait passer le liquide à l’état gazeux.'},
+      {q:'Quel organe pompe le sang dans le corps humain?',o:['Poumon','Cerveau','Cœur','Estomac'],a:'Cœur',e:'Le cœur assure la circulation du sang.'}
+    ]
+  },
+  {
+    id:'francais', name:'Français', icon:'📖', color:'#9333ea',
+    desc:'Grammaire, accord, conjugaison, vocabulaire et textes',
+    qs:[
+      {q:'Quel mot est un verbe dans : « Ziyad lit un livre »?',o:['Ziyad','lit','un','livre'],a:'lit',e:'« Lit » exprime l’action.'},
+      {q:'À quel groupe appartient le verbe « finir »?',o:['Premier groupe','Deuxième groupe','Troisième groupe','Aucun groupe'],a:'Deuxième groupe',e:'« Finir » appartient au deuxième groupe.'},
+      {q:'Accorde correctement : « Elle est très ___ ».',o:['gentille','gentils','gentil','gentilles'],a:'gentille',e:'On utilise la terminaison féminine singulière.'},
+      {q:'Quel est le féminin de « beau »?',o:['belle','beauelle','bella','beaux'],a:'belle',e:'Le féminin de beau est belle.'},
+      {q:'Dans « Nous avons fini », quel temps est employé?',o:['Présent','Passé composé','Futur proche','Imparfait'],a:'Passé composé',e:'C’est un auxiliaire au présent suivi du participe passé.'},
+      {q:'Quel mot est un adverbe dans : « Il court rapidement »?',o:['Il','court','rapidement','une'],a:'rapidement',e:'Rapidement précise comment il court.'},
+      {q:'Quel est le synonyme de « courageux »?',o:['Hardi','Peureux','Faible','Triste'],a:'Hardi',e:'Hardi signifie courageux.'},
+      {q:'Quel est l’antonyme de « monter »?',o:['Descendre','Élever','Gravir','Gagner'],a:'Descendre',e:'Descendre est le contraire de monter.'},
+      {q:'Quel est le sujet dans : « Les oiseaux chantent au matin »?',o:['Les oiseaux','chantent','au matin','matin'],a:'Les oiseaux',e:'Les oiseaux accomplissent l’action de chanter.'},
+      {q:'Conjugue « aller » à la troisième personne du pluriel au présent.',o:['ils allez','ils vont','ils iront','ils allaient'],a:'ils vont',e:'Au présent : ils vont.'}
+    ]
+  }
+];
+
+const ALL_TOPICS = [...TOPICS_SEC2, ...SUBJECT_TOPICS];
+
+// ─── State
 let ST = { screen:'home', topic:null, qs:[], idx:0, answers:[], answered:false };
 
 // ─── Scores ───────────────────────────────────────────────────
@@ -638,7 +686,7 @@ function initHome() {
   const sc = getScores();
   const grid = document.getElementById('topics-grid');
   grid.innerHTML = '';
-  TOPICS.forEach(t => {
+  ALL_TOPICS.forEach(t => {
     const el = document.createElement('div');
     el.className = 'topic-card';
     el.style.setProperty('--tc', t.color);
@@ -658,7 +706,7 @@ function initHome() {
 
 // ─── Start quiz ───────────────────────────────────────────────
 function startQuiz(id) {
-  const topic = TOPICS.find(t=>t.id===id);
+  const topic = ALL_TOPICS.find(t=>t.id===id);
   if (!topic) return;
   const rng = new SRNG(Date.now() ^ (Math.random() * 0x100000000));
   const picked = rng.pick(topic.qs, 10);
